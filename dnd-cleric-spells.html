@@ -349,6 +349,83 @@
     .modal-field select option { background: var(--bg-card); }
     .modal-actions { display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end; }
 
+    /* Wider dialogs: add/edit spell (with details) and spell details */
+    .modal-box.modal-wide {
+      width:      600px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .modal-field .label-note { text-transform: none; letter-spacing: 0; }
+    .modal-field textarea.details-input { height: 220px; font-size: 17px; line-height: 1.4; }
+    .field-hint { font-size: 14px; color: var(--text-muted); margin-top: 5px; line-height: 1.35; }
+
+    /* ── SPELL DETAILS DIALOG ── */
+    .modal-box.info-box {
+      display:        flex;
+      flex-direction: column;
+      overflow:       hidden;   /* the body scrolls, title and buttons stay put */
+    }
+    .info-level {
+      font-family:    'Cinzel', serif;
+      font-size:      13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color:          var(--gold-text-dim);
+      margin-bottom:  2px;
+    }
+    .modal-box.info-box h2 { margin-bottom: 4px; }
+    .info-tagline {
+      font-style:    italic;
+      font-size:     18px;
+      color:         var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .info-body {
+      flex:          1 1 auto;
+      min-height:    0;
+      overflow-y:    auto;
+      padding-right: 8px;
+      font-size:     18px;
+      line-height:   1.45;
+    }
+    .info-body p { margin-bottom: 10px; }
+    .info-body strong { color: var(--gold); font-weight: 600; }
+    .info-school {
+      font-family: 'Cinzel', serif;
+      font-size:   15px;
+      color:       var(--gold);
+    }
+    .info-stats {
+      display:               grid;
+      grid-template-columns: max-content 1fr;
+      gap:                   3px 14px;
+      margin:                6px 0 16px;
+      padding:               10px 14px;
+      background:            rgba(0,0,0,0.35);
+      border:                1px solid var(--border-dark);
+      border-left:           2px solid var(--gold-dim);
+      border-radius:         4px;
+      font-size:             16px;
+      line-height:           1.35;
+    }
+    .info-stats dt { color: var(--gold-text-dim); font-weight: 600; }
+    .info-stats dd { color: var(--text-primary); }
+    .info-heading {
+      font-family:   'Cinzel', serif;
+      font-size:     16px;
+      font-weight:   600;
+      color:         var(--gold-light);
+      margin:        16px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(200,168,75,0.25);
+    }
+    .info-empty { color: var(--text-muted); font-style: italic; }
+    @media (max-width: 480px) {
+      .info-stats    { grid-template-columns: 1fr; gap: 0; }
+      .info-stats dd { margin-bottom: 5px; }
+    }
+
     /* New-day option buttons */
     .newday-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
     .newday-option {
@@ -700,6 +777,26 @@
       transition:    background 0.12s, color 0.12s;
     }
     .btn-badge-remove:hover { background: var(--red); color: #ffa0a0; }
+    .badge-info {               /* a <button>: opens the spell details */
+      width:           20px;
+      height:          20px;
+      border-radius:   50%;
+      border:          1px solid var(--icon-muted);
+      background:      none;
+      color:           var(--icon-muted);
+      font-family:     Georgia, 'Times New Roman', serif;
+      font-style:      italic;
+      font-weight:     700;
+      font-size:       14px;
+      line-height:     1;
+      padding:         0;
+      cursor:          pointer;
+      display:         inline-flex;
+      align-items:     center;
+      justify-content: center;
+      transition:      color 0.15s, border-color 0.15s;
+    }
+    .badge-info:hover { color: var(--gold-light); border-color: var(--gold); }
 
     /* Add spell row */
     .add-spell-row {
@@ -831,6 +928,13 @@
       box-shadow:   inset 0 2px 4px rgba(0,0,0,0.55), 0 0 8px rgba(58,206,106,0.35);
     }
     .use-btn.active:hover { background: var(--green); }
+    .info-btn {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style:  italic;
+      font-weight: 700;
+      padding:     5px 11px;
+      flex-shrink: 0;
+    }
 
     .empty-msg {
       text-align:  center;
@@ -969,7 +1073,7 @@
       border:         1px solid var(--gold-dim);
       border-radius:  6px;
       padding:        14px 18px;
-      max-width:      300px;
+      max-width:      380px;
       min-width:      200px;
       z-index:        250;
       pointer-events: none;
@@ -985,6 +1089,18 @@
       color:       var(--text-secondary);
       line-height: 1.5;
     }
+    .tooltip-stats {
+      display:               grid;
+      grid-template-columns: max-content 1fr;
+      gap:                   1px 10px;
+      margin-top:            10px;
+      padding-top:           8px;
+      border-top:            1px solid rgba(200,168,75,0.25);
+      font-size:             14px;
+      line-height:           1.35;
+    }
+    .tooltip-stats dt { color: var(--gold-text-dim); }
+    .tooltip-stats dd { color: var(--text-primary); }
 
     /* ── SPELL CARD ANIMATIONS ── */
 
@@ -1096,6 +1212,7 @@
 <!-- Spell tooltip (shown on prepared-list hover) -->
 <div id="spellTooltip" class="spell-tooltip" aria-hidden="true">
   <div class="tooltip-desc"></div>
+  <div class="tooltip-stats-wrap"></div>
 </div>
 
 <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
@@ -1145,7 +1262,7 @@
 
 <!-- ═══ SPELL MODAL (add / edit) ════════════════════════════ -->
 <div class="modal-overlay" id="spellModal" onclick="onSpellModalBg(event)">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="spellModalTitle">
+  <div class="modal-box modal-wide" role="dialog" aria-modal="true" aria-labelledby="spellModalTitle">
     <h2 id="spellModalTitle">Add Spell</h2>
     <div class="modal-field">
       <label for="modalLevel">Level</label>
@@ -1170,9 +1287,29 @@
       <label for="modalDesc">Description</label>
       <textarea id="modalDesc" placeholder="Spell description&hellip;" onkeydown="onSpellModalKey(event)"></textarea>
     </div>
+    <div class="modal-field">
+      <label for="modalDetails">Details <span class="label-note">(optional &mdash; full spell entry)</span></label>
+      <textarea id="modalDetails" class="details-input" aria-describedby="modalDetailsHint"
+                placeholder="Evocation&#10;Range: Touch&#10;Duration: 1 round/level&#10;&#10;Spell Effect&#10;Full rules text&hellip;"></textarea>
+      <p class="field-hint" id="modalDetailsHint">&ldquo;Label: value&rdquo; lines at the top become the stat block. Leave a blank line before each section; a short first line such as &ldquo;Spell Effect&rdquo; becomes its heading.</p>
+    </div>
     <div class="modal-actions">
       <button class="btn"         onclick="closeSpellModal()">Cancel</button>
       <button class="btn btn-primary" onclick="saveSpell()">Save Spell</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SPELL DETAILS (read-only) ════════════════════════════ -->
+<div class="modal-overlay" id="spellInfoModal" onclick="onSpellInfoBg(event)">
+  <div class="modal-box modal-wide info-box" role="dialog" aria-modal="true" aria-labelledby="spellInfoTitle">
+    <p class="info-level" id="spellInfoLevel"></p>
+    <h2 id="spellInfoTitle"></h2>
+    <p class="info-tagline" id="spellInfoTagline"></p>
+    <div class="info-body" id="spellInfoBody"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="editFromSpellInfo()">&#9998; Edit</button>
+      <button class="btn btn-primary" id="spellInfoClose" onclick="closeSpellInfo()">Close</button>
     </div>
   </div>
 </div>
@@ -1489,6 +1626,172 @@ const DEFAULT_SPELLS = [
   { id:218, level:9, name:"True Resurrection",  desc:"As resurrection, plus remains aren't needed. (M)" },
 ];
 
+// Full spell entries, shown in the spell details dialog. Format: see parseDetails().
+// Relics & Rituals (Sword & Sorcery Studios, 2001), Chapter Two: Spells
+const DEFAULT_DETAILS = {
+  219: `
+Transmutation
+Level: Brd 1, Clr 0, Rgr 1, Sor/Wiz 0
+Components: V, S
+Casting Time: 1 action
+Range: Touch
+Target: Person or object touched
+Duration: Instantaneous
+Saving Throw: Reflex negates (harmless)
+Spell Resistance: Yes (harmless)
+
+Description
+While this spell was surely concocted by a meticulous wizard or granted by a god in need of a pristine chapel, the vigilants of Vesh have put clean to practical use in the field, with one anecdote of its use going so far as to claim success in a small-scale campaign because of the spell. Apparently, a spider-eye goblin attempted to assassinate the leader of the Behjurian Vigil, and though he failed, his spilled blood rendered a map of troop positions useless just as battle calls rang. A quick application of clean and precision orders were again possible.
+
+Spell Effect
+The effect of this spell is to remove dirt and grit from an object.`,
+
+  220: `
+Transmutation
+Level: Brd 1, Clr 0, Sor/Wiz 0
+Components: V, S
+Casting Time: 1 full round
+Range: Touch
+Target: 1 creature or self
+Duration: Instantaneous
+Saving Throw: Fortitude negates (harmless)
+Spell Resistance: Yes (harmless)
+
+Description
+Drunkenness is a leisure in which most mages and clerics can not afford to indulge. A night of heavy drinking can leave a spell user ill prepared in the morning, with a pounding headache and blurry vision. As a result, many have come to rely on quick sober, as a fast and reliable cure to the mundane hangover.
+
+Spell Effect
+The target of a quick sober spell finds himself completely cured of any effect caused by indulging in alcohol. Quick sober can also be used to counter intoxicate.`,
+
+  221: `
+Evocation
+Level: Clr 0, Drd 0
+Components: V, S
+Casting Time: 1 action
+Range: Close (25 ft. + 5 ft./2 levels)
+Target, Effect or Area: One creature
+Duration: Instantaneous
+Saving Throw: Reflex negates
+Spell Resistance: Yes
+
+Description
+Once this spell was only available to druids, but it leaked to many clerical faiths during the defense of Hedrad in the Divine War. The spell's energy is released when the caster strikes the ground with his fist or bludgeoning weapon. The force of the blow is transmitted along the ground to a nearby foe, with a chance of knocking him prone.
+
+Spell Effect
+Upon completing the spell, the caster makes a ranged touch attack roll against a target within range. If the attack hits, then the target must make a Reflex save to avoid being knocked prone. The force of a shockwave cannot drop or climb a vertical surface. Range is calculated in a straight line along the ground, so it can be shortened by uneven terrain.`,
+
+  227: `
+Enchantment (Compulsion) [Good]
+Level: Clr 1, Missionary 1
+Components: V, S, DF
+Casting Time: 1 action
+Range: Touch
+Target: Creature touched
+Duration: 1 hour/level
+Saving Throw: Will negates
+Spell Resistance: Yes
+
+Description
+Madriel the Redeemer would much rather show others the wrongs they do than kill them outright. Doing so serves as a fitting punishment for those who are too distanced from empathy or emotion to care about the harm they cause. Madriel's empathic resonance causes the subject to experience the emotions and actual pain he inflicts on others, which makes it difficult for him to torment others while he is under the spell's influence.
+The empathic resonance set-up by this spell also transfers positive emotions, so Madriel's clerics sometimes use it on their own acolytes in order to let them experience more acutely the hope, relief and love that recipients of their healing powers feel. These overwhelming feelings are assumed to increase the acolyte's dedication to their work and piousness to Madriel. Beyond these training purposes or the occasional casting on newly wed lovers, such uses of this spell are otherwise considered self-indulgent and a waste of Madriel's blessings.
+
+Spell Effect
+The subject suffers a -2 morale penalty on all rolls when attempting to harm others in any way so long as he's doing so within 5 rounds of when he last attempted to harm another. The fear, anger, pain and suffering he inflicts is reflected back upon him, and it interferes with his ability to do harm.`,
+
+  228: `
+Abjuration
+Level: Clr 1, Drd 1, Pal 1, Protection 1, Rgr 1
+Components: V, S, DF
+Casting Time: 2 rounds
+Range: Touch
+Target, Effect or Area: 5-ft. radius/level emanation
+Duration: 1 day/level
+Saving Throw: No
+Spell Resistance: No
+
+Description
+This spell allows a cleric to draw the sacred symbol of her deity upon the ground, which in turns provides minor magical protection over a small area within the radius of the symbol. While the protections that this holy mark provides are relatively minor, certainly compared to the powerful symbol used by higher level clerics, a minor symbol of divinity is nonetheless an important spell in the world of the Scarred Lands. In an age where the foulest creatures invade and overrun the lands and lives of the innocent, there can not be enough of these tiny points of protection to dot the lands of order and goodness. Priests of Corean are often expected to draw the sacred minor symbol of Corean wherever they travel, such as in peasant villages or lonely farms or keeps. If they are passing through a village, priests often cast this spell on a well or other kinds of meeting places. In Vesh, it is common for a village's blacksmith to offer the ground beside his anvil as a place where a cleric or paladin may draw a minor symbol of Corean, in honor of Corean as the patron deity of craftwork.
+The minor symbol of divinity is usually drawn in the soil and always in the shape of the symbol of the god it represents. Once drawn, the symbol glimmers faintly for a moment, then appears to be but a symbol normally drawn in the ground.
+
+Spell Effect
+The symbol provides a +2 sacred bonus to saving throws involving Will. Additionally, the spell provides a +1 bonus to skill checks that match the dominion of the god or goddess of the symbol (e.g. any smithing Craft skill check performed within the area of effect of a symbol of Corean, any Heal skill check near Madriel's symbol, etc.).`,
+
+  229: `
+Transmutation
+Level: Clr 1
+Components: V, S, DF
+Casting Time: 1 full round
+Range: Touch
+Target: 1 creature
+Duration: 1 day/level (D)
+Saving Throw: Fortitude negates
+Spell Resistance: Yes
+
+Description
+The priest-judges of Hedrada are feared as much for their ability to root out unlawful conduct as they are for the way in which they wield their double-headed hammers. When the lesser clergy of Hedrada conduct investigations into criminal behavior, civil disobedience and other such unlawful conduct, prevarication's bounty becomes one of the clergyman's best tools.
+
+Spell Effect
+The target of prevarication's bounty receives a Fortitude save to resist the spell, otherwise, the subject is cursed such that any intentional lie he speaks has the immediate effect of grotesquely swelling his tongue until it bulges his cheeks and issues forth from his mouth by a few inches. Liars so afflicted cannot speak coherently, so they cannot cast spells with verbal components or pronounce command words. Neither can they eat or drink properly. The swelling will recede in 2d4 minutes provided the victim does not continue to prevaricate.
+The curse cannot be dispelled, but it can be removed with a break enchantment, limited wish, miracle, remove curse or wish spell. For remove curse to be effective, the caster must be of equal or higher level than the caster of prevarication's bounty.`,
+
+  231: `
+Evocation
+Level: Clr 1, Drd 1, Earth 1, Strength 1
+Components: V, S, DF
+Casting Time: 1 action
+Range: Close (25 ft. + 5 ft./2 levels)
+Target, Effect or Area: One creature
+Duration: Instantaneous
+Saving Throw: Reflex partial
+Spell Resistance: Yes
+
+Description
+Shockwave strike allows you to use a melee weapon to attack a foe beyond the range of normal melee weapons. This attack is accomplished by striking the earth with a bludgeoning weapon and transmitting the force of the blow through the ground to the feet of your opponent. This spell was developed by druids and clerics working in concert to defend Hedrad during the Titanswar. It is now available to all divine spell-casters.
+
+Spell Effect
+Upon completing the spell, the caster makes a ranged touch attack roll against a target within range. If the attack hits, damage is determined as if the blow were a normal melee attack, except that the blow cannot critical, deliver a coup de grace or transmit any special effects of the caster's strike (such as the disruption power of some magical weapons). In addition to taking damage, the target must make a successful Reflex save or be knocked prone.
+The force of a shockwave strike cannot drop or climb a vertical surface. Range is calculated in a straight line along the ground, so it can be shortened by uneven terrain.`,
+
+  233: `
+Evocation [See Text]
+Level: Clr 1, Pal 1
+Components: V, S, DF
+Casting Time: 1 action
+Range: Personal
+Target: Your weapon
+Duration: Discharge (D)
+Saving Throw: None
+Spell Resistance: No
+
+Description
+When Corean commanded his clergy to craft a weapon that could serve as a vessel for his rage, their first step was to devise a magic spell that would serve the same purpose. Smite was their answer, a simple evocation that used faith to harm the minions of despair and destruction. Using the spell to craft weapons of smiting, the blessing spread throughout the Scarred Lands, wherever Corean's knights aptly demonstrated the power of such weapons.
+Currently, the spell is still in use by Corean's clerics. However, never to be outdone by their brother, the gods Chardun and Vangal have put similar "blessings" in the hands of their own priests and champions.
+
+Spell Effect
+When cast, the priest or paladin invoking smite must designate what they are smiting — evil, good, chaos or law. The spell then becomes magic of that type. Casters cannot choose to smite anything of their own alignment.
+Once invoked, the caster's weapon glows with aligned illumination (white light for smiting evil, a twisting darkness for smiting good, constant blue light for smiting chaos and multicolored, shimmering hues for smiting law) until he makes his next melee attack with that weapon or until the weapon leaves his hand. If the caster's next attack with the weapon is against an appropriate target, he adds his relevant ability bonus (Wisdom for clerics, Charisma for paladins) to his attack roll and his class level to the damage roll. If the target is not of the appropriate alignment for the smite, then the spell ends with no effect.`,
+
+  234: `
+Universal
+Level: Clr 1, Luck 1, Rgr 2
+Components: V, S, DF
+Casting Time: 1 full round
+Range: Touch
+Target, Effect or Area: 1 creature
+Duration: 1 week or until discharged
+Saving Throw: None
+Spell Resistance: No
+
+Description
+There are two paths towards safeguarding one's good fortune in the world. The first involves convincing Enkili to not pursue you with his misfortunes actively, and the second involves turning to Tanil for protection. While Tanil is primarily concerned with other domains under her jurisdiction, many of her worshippers are attracted by her clerics' casting of this spell. Tanil's touch imbues the target with the ability to create his own luck.
+
+Spell Effect
+Once cast, Tanil's touch lasts one week or until its effect is used by the spell's recipient. When used, the target declares that he is going to try for a little good luck. The use of the spell must be declared before the player rolls for any normal d20 roll such as an attack, save or check. Upon doing so, the player may roll the die twice and use whichever result he prefers. No one creature can gain this divine favor more than once per week.`,
+};
+for (const s of DEFAULT_SPELLS) {
+  if (DEFAULT_DETAILS[s.id]) s.details = DEFAULT_DETAILS[s.id].trim();
+}
+
 const LEVEL_NAMES   = ["Level 0 \u2014 Orisons","Level 1","Level 2","Level 3","Level 4","Level 5","Level 6","Level 7","Level 8","Level 9"];
 const DEFAULT_SLOTS = { 0:5, 1:5, 2:4, 3:4, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 };
 const DEFAULT_IDS   = new Set(DEFAULT_SPELLS.map(s => s.id));
@@ -1574,12 +1877,17 @@ function restoreState(data) {
       typeof s.id === 'number' && Number.isFinite(s.id) &&
       typeof s.level === 'number' && s.level >= 0 && s.level <= 9 &&
       typeof s.name === 'string'
-    ).map(s => ({
-      id:    s.id,
-      level: s.level,
-      name:  String(s.name).slice(0, 200),
-      desc:  String(s.desc || '').slice(0, 1000),
-    }));
+    ).map(s => {
+      const spell = {
+        id:    s.id,
+        level: s.level,
+        name:  String(s.name).slice(0, 200),
+        desc:  String(s.desc || '').slice(0, 1000),
+      };
+      // Keep an empty string too: it means the user cleared the details on purpose
+      if (typeof s.details === 'string') spell.details = s.details.slice(0, 20000);
+      return spell;
+    });
     rebuildSpellMap();
   }
 
@@ -1728,7 +2036,7 @@ function closeFileMenu() {
 // DIALOGS — focus moves in on open and back on close; the page behind is inert
 // ═══════════════════════════════════════════════════════════════
 
-const DIALOG_IDS = ['spellModal', 'newDayModal', 'overlay'];
+const DIALOG_IDS = ['spellModal', 'spellInfoModal', 'newDayModal', 'overlay'];
 let dialogReturnFocus = null;
 
 function setBackgroundInert(inert) {
@@ -1836,6 +2144,7 @@ function openAddSpell(level) {
   document.getElementById('modalLevel').value = level >= 0 ? level : 0;
   document.getElementById('modalName').value  = '';
   document.getElementById('modalDesc').value  = '';
+  document.getElementById('modalDetails').value = '';
   showDialog('spellModal', document.getElementById('modalName'));
 }
 
@@ -1847,6 +2156,7 @@ function openEditSpell(spellId) {
   document.getElementById('modalLevel').value = spell.level;
   document.getElementById('modalName').value  = spell.name;
   document.getElementById('modalDesc').value  = spell.desc;
+  document.getElementById('modalDetails').value = spell.details || '';
   showDialog('spellModal', document.getElementById('modalName'));
 }
 
@@ -1867,17 +2177,23 @@ function onSpellModalKey(e) {
 function saveSpell() {
   const name  = document.getElementById('modalName').value.trim();
   const desc  = document.getElementById('modalDesc').value.trim();
+  const details = document.getElementById('modalDetails').value.trim();
   const level = parseInt(document.getElementById('modalLevel').value, 10);
   if (!name) { document.getElementById('modalName').focus(); return; }
   if (isNaN(level) || level < 0 || level > 9) return;
 
   if (spellModalEditId === null) {
     const newSpell = { id: nextSpellId(), level, name, desc };
+    if (details) newSpell.details = details;
     state.spells.push(newSpell);
     spellMap.set(newSpell.id, newSpell);
   } else {
     const spell = findSpell(spellModalEditId);
-    if (spell) { spell.name = name; spell.desc = desc; spell.level = level; }
+    if (spell) {
+      spell.name = name; spell.desc = desc; spell.level = level;
+      // Clearing details stores '' so the book details are not filled back in on the next load
+      if (details || spell.details !== undefined) spell.details = details;
+    }
   }
   closeSpellModal();
   autoSave();
@@ -1914,6 +2230,95 @@ function updateRestoreItem() {
   const item = document.getElementById('restoreDefaultsItem');
   item.style.display = n ? '' : 'none';
   item.textContent   = 'Restore ' + n + ' deleted default spell' + (n === 1 ? '' : 's');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SPELL DETAILS (full spell entry: stat block + text)
+// ═══════════════════════════════════════════════════════════════
+
+// A spell's optional `details` text is laid out like a rulebook entry:
+//   Evocation                        a line without a colon: the school
+//   Range: Close (25 ft. + ...)      "Label: value" lines: the stat block
+//                                    a blank line starts a new section
+//   Spell Effect                     a short first line without end punctuation: the section's heading
+//   The caster makes a ...           every other line is a paragraph
+const DETAIL_LABEL = /^([A-Za-z][A-Za-z ,/'()-]{0,38}):\s+(.+)$/;
+
+function parseDetails(text) {
+  const blocks = String(text || '').replace(/\r\n?/g, '\n').split(/\n\s*\n/)
+    .map(b => b.split('\n').map(l => l.trim()).filter(Boolean))
+    .filter(b => b.length);
+  const out = { school: '', stats: [], sections: [] };
+  let i = 0;
+  if (blocks.length && blocks[0].some(l => DETAIL_LABEL.test(l))) {
+    for (const line of blocks[0]) {
+      const m = line.match(DETAIL_LABEL);
+      if (m)                    out.stats.push([m[1], m[2]]);
+      else if (!out.stats.length) out.school += (out.school ? ' ' : '') + line;
+      else                      out.stats[out.stats.length - 1][1] += ' ' + line;  // wrapped value
+    }
+    i = 1;
+  }
+  for (; i < blocks.length; i++) {
+    const lines   = blocks[i];
+    const heading = lines[0].length <= 40 && !lines[0].includes(':') && !/[.!?,;]$/.test(lines[0]) ? lines[0] : '';
+    out.sections.push({ heading, paras: heading ? lines.slice(1) : lines });
+  }
+  return out;
+}
+
+function detailsHtml(d) {
+  let h = '';
+  if (d.school) h += `<p class="info-school">${escHtml(d.school)}</p>`;
+  if (d.stats.length) {
+    h += '<dl class="info-stats">' +
+      d.stats.map(([k, v]) => `<dt>${escHtml(k)}</dt><dd>${escHtml(v)}</dd>`).join('') + '</dl>';
+  }
+  for (const s of d.sections) {
+    if (s.heading) h += `<h3 class="info-heading">${escHtml(s.heading)}</h3>`;
+    for (const p of s.paras) {
+      const m = p.match(DETAIL_LABEL);  // e.g. "Material Components: A pinch of salt."
+      h += m && m[1].split(' ').length <= 4
+        ? `<p><strong>${escHtml(m[1])}:</strong> ${escHtml(m[2])}</p>`
+        : `<p>${escHtml(p)}</p>`;
+    }
+  }
+  return h;
+}
+
+// Compact stat block for the prepared-list tooltip (everything but the class levels)
+function tooltipStatsHtml(details) {
+  const stats = parseDetails(details).stats.filter(([k]) => !/^level$/i.test(k));
+  if (!stats.length) return '';
+  return '<dl class="tooltip-stats">' +
+    stats.map(([k, v]) => `<dt>${escHtml(k)}</dt><dd>${escHtml(v)}</dd>`).join('') + '</dl>';
+}
+
+let spellInfoId = null;
+function openSpellInfo(spellId) {
+  const spell = findSpell(spellId);
+  if (!spell) return;
+  spellInfoId = spellId;
+  document.getElementById('spellInfoLevel').textContent   = LEVEL_NAMES[spell.level];
+  document.getElementById('spellInfoTitle').textContent   = spell.name;
+  document.getElementById('spellInfoTagline').textContent = spell.desc;
+  const body = document.getElementById('spellInfoBody');
+  body.innerHTML = spell.details
+    ? detailsHtml(parseDetails(spell.details))
+    : '<p class="info-empty">No details yet. Use Edit to add the full spell entry.</p>';
+  body.scrollTop = 0;
+  showDialog('spellInfoModal', document.getElementById('spellInfoClose'));
+}
+function closeSpellInfo() {
+  hideDialog('spellInfoModal');
+}
+function onSpellInfoBg(e) {
+  if (e.target === document.getElementById('spellInfoModal')) closeSpellInfo();
+}
+function editFromSpellInfo() {
+  const id = spellInfoId;
+  closeSpellInfo();
+  openEditSpell(id);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -2150,7 +2555,7 @@ function renderLeft(maps) {
         : isCurrent ? `Click to prepare ${spell.name}${cnt > 0 ? ' (again)' : ''}` : '';
       const nameAttr = escHtml(spell.name);
 
-      // Tab order: prepare (the name) -> favorite -> remove one -> edit -> delete
+      // Tab order: prepare (the name) -> favorite -> details -> remove one -> edit -> delete
       card.innerHTML = `
         <button type="button" class="spell-card-name" data-fk="card-${spell.id}"
                 aria-describedby="sd-${spell.id}"${slotFull || !isCurrent ? ' aria-disabled="true"' : ''}
@@ -2159,7 +2564,9 @@ function renderLeft(maps) {
         <div class="card-badges">
           <button type="button" class="badge-fav${isFav ? ' fav-active' : ''}" data-fk="fav-${spell.id}"
                   aria-pressed="${isFav}" aria-label="Favorite ${nameAttr}"
-                  title="${isFav ? 'Remove from favorites' : 'Add to favorites'}">&#9733;</button>
+                  title="${isFav ? 'Remove from favorites' : 'Add to favorites'}">&#9733;</button>${spell.details ? `
+          <button type="button" class="badge-info" data-fk="info-${spell.id}"
+                  aria-label="Details for ${nameAttr}" title="Spell details">i</button>` : ''}
           <span class="badge-count" style="${cnt > 0 ? '' : 'visibility:hidden'}">${cnt || 1}</span>
           <button type="button" class="btn-badge-remove" data-fk="rm1-${spell.id}" data-fk-fallback="card-${spell.id}"
                   style="${cnt > 0 ? '' : 'visibility:hidden'}"
@@ -2258,8 +2665,11 @@ function renderRight(maps) {
 
       const nameAttr = escHtml(spell.name);
       const iidAttr  = escHtml(inst.iid);
+      // The details button sits outside the controls so it stays available on past (read-only) days
       item.innerHTML = `
-        <span class="prep-item-name">${nameAttr}</span>
+        <span class="prep-item-name">${nameAttr}</span>${spell.details ? `
+        <button type="button" class="btn-micro info-btn" data-fk="info-${iidAttr}"
+                aria-label="Details for ${nameAttr}" title="Spell details">i</button>` : ''}
         <span class="prep-item-status">${inst.used ? '&#10003;' : '&ndash;'}</span>
         <div class="prep-item-controls">
           <button type="button" class="btn-micro use-btn${inst.used ? ' active' : ''}" data-fk="use-${iidAttr}"
@@ -2402,10 +2812,14 @@ function render() {
 // INIT
 // ═══════════════════════════════════════════════════════════════
 
-// Adds default spells that are missing (e.g. newly added in an update), except ones the user deleted
+// Adds default spells that are missing (e.g. newly added in an update), except ones the user deleted.
+// Default spells saved before they had details get the book details; details the user wrote or cleared are kept.
 function mergeDefaultSpells() {
   for (const s of DEFAULT_SPELLS) {
-    if (!spellMap.has(s.id) && !state.hiddenDefaults.has(s.id)) {
+    const saved = spellMap.get(s.id);
+    if (saved) {
+      if (s.details && saved.details === undefined) saved.details = s.details;
+    } else if (!state.hiddenDefaults.has(s.id)) {
       const copy = { ...s };
       state.spells.push(copy);
       spellMap.set(copy.id, copy);
@@ -2420,6 +2834,7 @@ function mergeDefaultSpells() {
 (function initTooltip() {
   const tip     = document.getElementById('spellTooltip');
   const tipDesc = tip.querySelector('.tooltip-desc');
+  const tipStats = tip.querySelector('.tooltip-stats-wrap');
   let activeId = null;
   const OFFSET_X = 18, OFFSET_Y = 12;
 
@@ -2459,6 +2874,7 @@ function mergeDefaultSpells() {
         if (spell) {
           activeId = id;
           tipDesc.textContent = spell.desc;
+          tipStats.innerHTML  = spell.details ? tooltipStatsHtml(spell.details) : '';
           tip.classList.add('visible');
           requestAnimationFrame(cacheTipSize);
         }
@@ -2480,9 +2896,10 @@ function mergeDefaultSpells() {
 // ═══════════════════════════════════════════════════════════════
 
 document.getElementById('rightPanel').addEventListener('click', e => {
-  if (!isViewingCurrent()) return;
   const item = e.target.closest('.prep-item[data-iid]');
   if (!item) return;
+  if (e.target.closest('.info-btn')) { openSpellInfo(+item.dataset.spellId); return; }
+  if (!isViewingCurrent()) return;
   const iid = item.dataset.iid;
   if (e.target.closest('.use-btn'))    { toggleUsed(iid); return; }
   if (e.target.closest('.remove-btn')) { removeInstance(iid); return; }
@@ -2497,6 +2914,12 @@ document.getElementById('leftPanel').addEventListener('click', e => {
   if (badge) {
     const card = badge.closest('.spell-card[data-spell-id]');
     if (card) toggleFav(+card.dataset.spellId);
+    return;
+  }
+  const infoBtn = e.target.closest('.badge-info');
+  if (infoBtn) {
+    const card = infoBtn.closest('.spell-card[data-spell-id]');
+    if (card) openSpellInfo(+card.dataset.spellId);
     return;
   }
   const editBtn = e.target.closest('.btn-card-edit');
